@@ -65,7 +65,6 @@ alertcount.textContent= alertCount;
 
 
 
-
 }
  
 updateRoverTable();
