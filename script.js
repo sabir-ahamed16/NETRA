@@ -14,10 +14,10 @@ const rovers = [
     
     { id: "R-01",zone:"Library",status:"Online", battery: 95,temperature: 28, distance: 13.9},
     { id: "R-02",zone:"Canteen",status:"Online", battery: 69,temperature: 29, distance: 24.3},
-    { id: "R-03",zone:"Parking",status:"Offline", battery: 55,temperature: 24, distance: 19.7},
+    { id: "R-03",zone:"Parking",status:"Online", battery: 55,temperature: 24, distance: 19.7},
     { id: "R-04",zone:"Playground",status:"Online", battery: 78,temperature: 22, distance: 30.4},
     { id: "R-05",zone:"Garden",status:"Online", battery: 86,temperature: 29, distance: 9.6},
-    { id: "R-06",zone:"Office",status:"Offline", battery: 89,temperature: 30, distance: 44.2},
+    { id: "R-06",zone:"Office",status:"Online", battery: 89,temperature: 30, distance: 44.2},
 
 ];
 function updateRoverTable()
@@ -29,7 +29,7 @@ function updateRoverTable()
 
 const online=rovers.filter(rover => rover.status === "Online").length; 
 const OnlineCount = document.getElementById("online-count");
-OnlineCount.textContent = online+ "/" +rovers.length;
+OnlineCount.textContent = online+ " / " +rovers.length;
 
 
 //###############################
@@ -39,7 +39,7 @@ OnlineCount.textContent = online+ "/" +rovers.length;
 const totalBattery = rovers.reduce((sum, rover) => sum + rover.battery, 0);
 const average=totalBattery/rovers.length;
 const averageBattery=document.getElementById("battery-level");
-averageBattery.textContent = Math.round(average) + "%" ;
+averageBattery.textContent = Math.round(average) + " % " ;
 
 //###############################
 //calculate the average  distance of all rovers
@@ -47,7 +47,7 @@ averageBattery.textContent = Math.round(average) + "%" ;
 const totaldistance = rovers.reduce((sum, rover) => sum + rover.distance, 0);
 const average1 =totaldistance/rovers.length;
 const averageDistance=document.getElementById("distance-today");
-averageDistance.textContent = Math.round(average1) + " km" ;
+averageDistance.textContent = Math.round(average1) + " km " ;
 
 
 //###############################
@@ -68,3 +68,33 @@ alertcount.textContent= alertCount;
 }
  
 updateRoverTable();
+
+//############
+//Render Fleet Data
+//##############
+
+function renderFleetData(rovers) 
+{
+ const fleetBody = document.getElementById("fleet-body");
+ fleetBody.innerHTML = ""; 
+
+for(let rover of rovers)
+{
+    const row=document.createElement("tr");
+
+    row.innerHTML= `
+    <td>${rover.id}</td>
+    <td>${rover.zone}</td>
+    <td>${rover.status}</td>
+    <td>${rover.battery} %</td>
+    <td>${rover.temperature} ℃</td>
+    
+    `
+
+    fleetBody.appendChild(row);
+
+}  
+}
+renderFleetData(rovers);
+
+
