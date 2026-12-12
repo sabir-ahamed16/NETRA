@@ -93,3 +93,17 @@ function renderFleet(rovers)
     }
 }
 renderFleet(rovers);
+
+
+//###########################
+//Rover Data By Search
+//###########################
+
+document.getElementById("rover-search").addEventListener("input", function () {
+    const searchText = this.value.toLowerCase();
+    const filteredRovers = rovers.filter(function (rover) {
+        return rover.id.toLowerCase().includes(searchText);
+    });
+
+    renderFleet(filteredRovers);
+});
